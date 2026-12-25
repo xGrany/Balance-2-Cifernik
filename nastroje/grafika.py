@@ -29,8 +29,8 @@ def glyphs(prefix,w,size,items,color=(255,255,255)):
     return {'h':H,'base':H-3,'w':r}
 D={str(i):str(i) for i in range(10)}
 M={}
-M['cas']=glyphs('cas',300,116,{**D,'dvojtecka':':'})
-M['noc']=glyphs('noc',300,116,{**D,'dvojtecka':':'},(200,208,218))
+M['cas']=glyphs('cas',400,114,{**D,'dvojtecka':':'})
+M['noc']=glyphs('noc',400,114,{**D,'dvojtecka':':'},(200,208,218))
 M['teplota']=glyphs('teplota',300,58,{**D,'minus':'−','stupen':'°','neni':'--'})
 M['nocteplota']=glyphs('nocteplota',400,28,{**D,'minus':'−','stupen':'°','neni':'--'},(169,184,201))
 M['hybrid']=glyphs('hybrid',500,26,{**D,'neni':'--'})
@@ -82,13 +82,13 @@ for y in range(480): grad[y]=np.round(barva(y))
 yy,xx=np.mgrid[0:480,0:480]; ven=np.hypot(xx+.5-240,yy+.5-240)>241
 z=np.dstack([grad,np.where(ven,0,255).astype(np.uint8)]); z[ven]=0; bg=Image.fromarray(grad)
 s,c=surf(480,480)
-paste(c,vd('w_sunrise'),38,47,172)
+paste(c,vd('w_sunrise'),38,43,172)
 STEP=(144,394,86,7); HR=(240,420,92,8); BT=(336,394,86,7)
 for (cx,cy,Di,w),f in((STEP,'#142b23'),(HR,'#331e1d'),(BT,'#172a3a')): disc(c,cx,cy,Di/2-w-3,f)
 r=HR[2]/2-HR[3]/2-.5; L=280/5
 for k,col in enumerate(['#6b3b36','#8f4b43','#b45f53','#db7767','#FF8D7A']): arc(c,HR[0],HR[1],r,-140+k*L+(2.5 if k else 0),-140+(k+1)*L-(2.5 if k<4 else 0),HR[3],col,cairo.LINE_CAP_BUTT)
 paste(c,SHOE,24,132,370); paste(c,HEART,26,227,392); paste(c,BAT,24,324,370)
-prv=toimg(s); prv.crop((44,168,88,214)).save(OUT+'slunce.png'); prv.crop((104,352,376,468)).save(OUT+'ukazatele.png')
+prv=toimg(s); prv.crop((40,168,84,214)).save(OUT+'slunce.png'); prv.crop((104,352,376,468)).save(OUT+'ukazatele.png')
 M['tepR']=r
 # tecka tepu
 s,c=surf(16,16); disc(c,8,8,7.2,'#10161f'); disc(c,8,8,5.2,'#ffffff'); toimg(s).save(OUT+'tecka.png')

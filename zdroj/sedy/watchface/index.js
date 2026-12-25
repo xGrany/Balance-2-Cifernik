@@ -13,7 +13,7 @@ const SIRKA_CISLICE = 14.8, SIRKA_TECKY = 7.2, SIRKA_MEZERY = 6.5
 const TEXT = 'fonts/text.ttf', SILNE = 'fonts/silne.ttf'
 const BILA = 0xffffff, SEDA = 0xd3dbe5
 
-const CAS_Y = 171, CAS_CISLICE = 64, CAS_DVOJTECKA = 24, CAS_VYSKA = 92
+const CAS_Y = 172, CAS_CISLICE = 64, CAS_DVOJTECKA = 28, CAS_VYSKA = 91
 
 // Ikony podle čísla počasí v Zepp OS (0 až 28).
 const POCASI = [
@@ -100,12 +100,12 @@ WatchFace({
     const misto = text(65, 128, 350, 30, 24, BILA, TEXT)
 
     // ---------- Slunce a měsíc ----------
-    obrazek('slunce.png', 44, 168, 44, 46)
-    const vychod = text(22, 209, 88, 28, 22, BILA, TEXT)
-    const zapad = text(22, 236, 88, 28, 22, SEDA, TEXT)
-    const mesic = obrazek('mesic_15.png', 395, 172, 38, 38)
-    const uplnekDen = text(370, 209, 88, 28, 22, BILA, TEXT)
-    const uplnekCas = text(370, 236, 88, 28, 22, SEDA, TEXT)
+    obrazek('slunce.png', 40, 168, 44, 46)
+    const vychod = text(18, 209, 88, 28, 22, BILA, TEXT)
+    const zapad = text(18, 236, 88, 28, 22, SEDA, TEXT)
+    const mesic = obrazek('mesic_15.png', 399, 172, 38, 38)
+    const uplnekDen = text(374, 209, 88, 28, 22, BILA, TEXT)
+    const uplnekCas = text(374, 236, 88, 28, 22, SEDA, TEXT)
 
     // ---------- Hodiny ----------
     const cislice = (nazev, uroven) => ({
