@@ -149,8 +149,10 @@ WatchFace({
     klepnuti(D.STEP, 101, 351, 86, 86)
     klepnuti(D.HEART, 194, 376, 92, 92)
     klepnuti(D.BATTERY, 293, 351, 86, 86)
-    klepnuti(D.SUN_CURRENT, 18, 164, 78, 102) // slunce a měsíc mají v hodinkách společnou aplikaci
-    klepnuti(D.SUN_CURRENT, 384, 164, 78, 102)
+    // slunce a měsíc mají společnou aplikaci, každý má otevřít svou stránku; bez měsíční zkratky se otevře aspoň slunce
+    const mesicTyp = [D.MOON_CURRENT, D.MOON, D.SUN_CURRENT].find((t) => t !== undefined)
+    klepnuti(D.SUN_CURRENT, 18, 164, 78, 102)
+    klepnuti(mesicTyp, 384, 164, 78, 102)
     klepnuti(D.ALARM_CLOCK, 98, 166, 284, 100) // hodiny otevřou budík
 
     // ---------- Datum s budíkem a svátek, znovu se staví jen při změně dne ----------

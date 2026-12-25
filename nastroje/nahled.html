@@ -10,7 +10,7 @@ const kinds=['IMG','TEXT','TEXT_IMG','IMG_LEVEL','ARC_PROGRESS','FILL_RECT','IMG
 let resume
 window.hmUI={widget:Object.fromEntries(kinds.map(k=>[k,k])),prop:Object.fromEntries(['MORE','VISIBLE','SRC','TEXT'].map(k=>[k,k])),
  align:{LEFT:'L',CENTER_H:'C',CENTER_V:'V',RIGHT:'R'},text_style:{ELLIPSIS:1},show_level:{ONLY_NORMAL:1,ONLY_AOD:2},system_status:{CLOCK:'CLOCK',DISCONNECT:'DISCONNECT'},
- data_type:Object.fromEntries(['STEP','HEART','BATTERY','WEATHER_CURRENT','ALARM_CLOCK','SUN_CURRENT'].concat(S.noBio?[]:['BIO_CHARGE']).map(k=>[k,k])),
+ data_type:Object.fromEntries(['STEP','HEART','BATTERY','WEATHER_CURRENT','ALARM_CLOCK','SUN_CURRENT','MOON_CURRENT','MOON'].concat(S.noBio?[]:['BIO_CHARGE']).map(k=>[k,k])),
  createWidget(k,p){ if(!k)errs.push('druh?'); for(const[a,v]of Object.entries(p))if(typeof v==='number'&&!isFinite(v))errs.push(k+'.'+a+'=NaN'); if(k==='WIDGET_DELEGATE')resume=p.resume_call; return new Wd(k,p)},deleteWidget(w){ws=ws.filter(x=>x!==w)}}
 const V={STEP:S.kroky,HEART:S.tep,BATTERY:S.baterie,WEATHER_CURRENT:S.teplota,ALARM_CLOCK:S.budik,BIO_CHARGE:S.hybrid}
 const frac={STEP:S.kroky/8000,BIO_CHARGE:S.hybrid/100}
