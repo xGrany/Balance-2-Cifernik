@@ -1,0 +1,72 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 8527413,
+    "appName": "Hodiny a počasí",
+    "appType": "watchface",
+    "version": {
+      "code": 4,
+      "name": "1.0.3"
+    },
+    "icon": "nahled.png",
+    "cover": [
+      "nahled.png"
+    ],
+    "vender": "HodinyPocasi",
+    "description": "Ciferník ve stylu widgetu Hodiny a počasí"
+  },
+  "permissions": [],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "1.0.0",
+      "target": "1.0.1",
+      "minVersion": "1.0.0"
+    }
+  },
+  "targets": {
+    "balance2": {
+      "module": {
+        "watchface": {
+          "path": "watchface/index",
+          "main": 1,
+          "editable": 0,
+          "lockscreen": 1
+        }
+      },
+      "platforms": [
+        {
+          "name": "Balance 2",
+          "deviceSource": 9568512
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9568513
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9568515
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9572608
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9572609
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9572611
+        }
+      ],
+      "designWidth": 480
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "Hodiny a počasí"
+    }
+  },
+  "defaultLanguage": "en-US",
+  "debug": false
+}
