@@ -127,3 +127,6 @@ for k in range(3):
     for i in range(24):
         a=math.radians(i*15); disc(c,43+rr*math.sin(a),43-rr*math.cos(a),3.5,'#FF5A52' if i<k else '#6b2529')
     paste(c,BATL,24,31,19); toimg(s).save(f'{OUT}bat_malo_{k}.png')
+# odpojeny telefon: telefon preskrtnuty carou, ukaze se jen bez spojeni
+PH='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><mask id="m"><rect width="32" height="32" fill="#fff"/><path d="M4,5 L28,29" stroke="#000" stroke-width="7.5" stroke-linecap="round"/></mask></defs><g mask="url(#m)"><rect x="9" y="3" width="14" height="26" rx="3.5" fill="none" stroke="#FF6A5E" stroke-width="2.8"/><path d="M14.5,24.6 L17.5,24.6" stroke="#FF6A5E" stroke-width="2.4" stroke-linecap="round"/></g><path d="M4,4 L28,28" stroke="#FF6A5E" stroke-width="2.8" stroke-linecap="round"/></svg>'
+svg(PH,32,OUT+'odpojeno.png')

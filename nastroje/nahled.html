@@ -9,7 +9,7 @@ class Wd{constructor(k,p){this.k=k;this.p={...p};this.v=true;ws.push(this)}
 const kinds=['IMG','TEXT','TEXT_IMG','IMG_LEVEL','ARC_PROGRESS','FILL_RECT','IMG_CLICK','IMG_STATUS','WIDGET_DELEGATE']
 let resume
 window.hmUI={widget:Object.fromEntries(kinds.map(k=>[k,k])),prop:Object.fromEntries(['MORE','VISIBLE','SRC','TEXT'].map(k=>[k,k])),
- align:{LEFT:'L',CENTER_H:'C',CENTER_V:'V',RIGHT:'R'},text_style:{ELLIPSIS:1},show_level:{ONLY_NORMAL:1,ONLY_AOD:2},system_status:{CLOCK:'CLOCK'},
+ align:{LEFT:'L',CENTER_H:'C',CENTER_V:'V',RIGHT:'R'},text_style:{ELLIPSIS:1},show_level:{ONLY_NORMAL:1,ONLY_AOD:2},system_status:{CLOCK:'CLOCK',DISCONNECT:'DISCONNECT'},
  data_type:Object.fromEntries(['STEP','HEART','BATTERY','WEATHER_CURRENT','ALARM_CLOCK'].concat(S.noBio?[]:['BIO_CHARGE']).map(k=>[k,k])),
  createWidget(k,p){ if(!k)errs.push('druh?'); for(const[a,v]of Object.entries(p))if(typeof v==='number'&&!isFinite(v))errs.push(k+'.'+a+'=NaN'); if(k==='WIDGET_DELEGATE')resume=p.resume_call; return new Wd(k,p)},deleteWidget(w){ws=ws.filter(x=>x!==w)}}
 const V={STEP:S.kroky,HEART:S.tep,BATTERY:S.baterie,WEATHER_CURRENT:S.teplota,ALARM_CLOCK:S.budik,BIO_CHARGE:S.hybrid}
@@ -25,7 +25,7 @@ window.kresli=async()=>{ F.build(); await Promise.all([document.fonts.load('24px
  if(S.potom){Object.assign(V,S.potom);}
  const c=document.getElementById('c').getContext('2d'); const lvl=S.aod?2:1
  for(const w of ws){const p=w.p; if(!w.v||!(p.show_level&lvl))continue
-  if(w.k==='IMG'||(w.k==='IMG_STATUS'&&S.budik)){const i=await img(p.src); i&&c.drawImage(i,p.x,p.y)}
+  if(w.k==='IMG'||(w.k==='IMG_STATUS'&&(p.type==='CLOCK'?S.budik:S.odpojeno))){const i=await img(p.src); i&&c.drawImage(i,p.x,p.y)}
   if(w.k==='FILL_RECT'){c.fillStyle='#'+p.color.toString(16).padStart(6,'0');c.fillRect(p.x,p.y,p.w,p.h)}
   if(w.k==='TEXT'){c.font=p.text_size+'px '+p.font.replace('fonts/','').replace('.ttf','');c.fillStyle='#'+p.color.toString(16).padStart(6,'0');c.textAlign='center';c.textBaseline='alphabetic'
    const f=p.text_size,b=p.y+(p.h-1.1719*f)/2+.9277*f; if(c.measureText(p.text).width>p.w)errs.push('text se nevejde: '+p.text); c.fillText(p.text,p.x+p.w/2,b)}

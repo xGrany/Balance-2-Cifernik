@@ -24,6 +24,7 @@ C={'zaklad':{},'bat10':dict(baterie=10),'bat11':dict(baterie=11),'bat3':dict(bat
 'leto':dict(cas=[2027,7,19,20,48],posun=120,teplota=31,ikona=3,hybrid=100,budik=None,kroky=0,pocasi=fc('Praha',34,19,(5,11),(21,2))),
 'svatek':dict(cas=[2027,11,17,23,40],hybrid=25,ikona=28,teplota=0,tep=190),'aod':dict(aod=1),'aod2':dict(aod=1,cas=[2027,1,21,9,5],teplota=-12),
 'nic':dict(noBio=1,hybrid=None,teplota=None,ikona=25,tep=0,budik=None,pocasi=None,baterie=100,kroky=20),'jedna':dict(hybrid=1,cas=[2027,3,29,0,0],posun=120,baterie=1)}
+C.update({'odpojeno':dict(odpojeno=1),'odpojeno2':dict(odpojeno=1,teplota=-12,ikona=6,hybrid=18,pocasi=fc('Brandýs nad Labem',-8,-15)),'siroky':dict(cas=[2027,12,10,20,48]),'siroky2':dict(cas=[2027,12,10,23,0])})
 if __name__=='__main__':
     os.makedirs('/tmp/fw/'+S,exist_ok=True)
     with sync_playwright() as p:
@@ -33,4 +34,4 @@ if __name__=='__main__':
             pg.goto(f'http://127.0.0.1:{sv.server_port}/#'+urllib.parse.quote(json.dumps({**B,**o})))
             r=pg.evaluate('kresli()'); print(n,r,lg); pg.screenshot(path=f'/tmp/fw/{S}/{n}.png'); ims.append(Image.open(f'/tmp/fw/{S}/{n}.png').convert('RGB')); pg.close()
         br.close()
-    sh=Image.new('RGB',(1920,1440)); [sh.paste(im,(480*(k%4),480*(k//4))) for k,im in enumerate(ims)]; sh.save('/tmp/fw/stavy.png')
+    sh=Image.new('RGB',(1920,1920)); [sh.paste(im,(480*(k%4),480*(k//4))) for k,im in enumerate(ims)]; sh.save('/tmp/fw/stavy.png')

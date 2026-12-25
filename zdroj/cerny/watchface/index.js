@@ -97,6 +97,8 @@ WatchFace({
       unit_sc: 'teplota_stupen.png', unit_tc: 'teplota_stupen.png', unit_en: 'teplota_stupen.png',
       imperial_unit_sc: 'teplota_stupen.png', imperial_unit_tc: 'teplota_stupen.png', imperial_unit_en: 'teplota_stupen.png'
     })
+    // Přeškrtnutý telefon vedle počasí, jen když hodinky ztratí spojení.
+    vytvor(W.IMG_STATUS, { x: 122, y: 78, src: 'odpojeno.png', type: hmUI.system_status.DISCONNECT })
     const misto = text(65, 128, 350, 30, 24, BILA, TEXT)
 
     // ---------- Slunce a měsíc ----------
