@@ -10,7 +10,7 @@ const kinds=['IMG','TEXT','TEXT_IMG','IMG_LEVEL','ARC_PROGRESS','FILL_RECT','IMG
 let resume
 window.hmUI={widget:Object.fromEntries(kinds.map(k=>[k,k])),prop:Object.fromEntries(['MORE','VISIBLE','SRC','TEXT'].map(k=>[k,k])),
  align:{LEFT:'L',CENTER_H:'C',CENTER_V:'V',RIGHT:'R'},text_style:{ELLIPSIS:1},show_level:{ONLY_NORMAL:1,ONLY_AOD:2},system_status:{CLOCK:'CLOCK',DISCONNECT:'DISCONNECT'},
- data_type:Object.fromEntries(['STEP','HEART','BATTERY','WEATHER_CURRENT','ALARM_CLOCK'].concat(S.noBio?[]:['BIO_CHARGE']).map(k=>[k,k])),
+ data_type:Object.fromEntries(['STEP','HEART','BATTERY','WEATHER_CURRENT','ALARM_CLOCK','SUN_CURRENT'].concat(S.noBio?[]:['BIO_CHARGE']).map(k=>[k,k])),
  createWidget(k,p){ if(!k)errs.push('druh?'); for(const[a,v]of Object.entries(p))if(typeof v==='number'&&!isFinite(v))errs.push(k+'.'+a+'=NaN'); if(k==='WIDGET_DELEGATE')resume=p.resume_call; return new Wd(k,p)},deleteWidget(w){ws=ws.filter(x=>x!==w)}}
 const V={STEP:S.kroky,HEART:S.tep,BATTERY:S.baterie,WEATHER_CURRENT:S.teplota,ALARM_CLOCK:S.budik,BIO_CHARGE:S.hybrid}
 const frac={STEP:S.kroky/8000,BIO_CHARGE:S.hybrid/100}
@@ -34,5 +34,6 @@ window.kresli=async()=>{ F.build(); await Promise.all([document.fonts.load('24px
   if(w.k==='TEXT_IMG'){let v=V[p.type],l=[]; if(v==null)l=[p.invalid_image]; else{for(const ch of ''+v)l.push(ch==='-'?p.negative_image:ch===':'?p.dot_image:p.font_array[+ch]); if(p.unit_en)l.push(p.unit_en)}
    const i=await Promise.all(l.map(img)); const W=i.reduce((s,q)=>s+(q?.width||0),0); if(W>p.w)errs.push('číslo se nevejde '+p.type+' '+v+' '+W+'>'+p.w); let x=p.align_h==='L'?p.x:p.x+(p.w-W)/2; for(const q of i){q&&c.drawImage(q,Math.round(x),p.y);x+=q?.width||0}}
  } for(const s of new Set(ws.flatMap(w=>[w.p.src,...(w.p.image_array||[]),...(w.p.font_array||[]),w.p.unit_en,w.p.negative_image,w.p.invalid_image,w.p.dot_image].filter(Boolean))))await img(s)
- return {errs,n:ws.length}}
+ const k=ws.filter(w=>w.k==='IMG_CLICK').map(w=>w.p); k.forEach((a,i)=>k.slice(i+1).forEach(b=>{if(a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h)errs.push('klepnuti se kryje '+a.type+'/'+b.type)}))
+ return {errs,n:ws.length,klepnuti:k.map(p=>p.type+'@'+p.x+','+p.y)}}
 </script><script src="/bundle.js"></script>
